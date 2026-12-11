@@ -10,7 +10,10 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.firebase.auth.FirebaseAuth
-
+import android.util.Log
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import com.example.firebase_angelma67.api.MealRepository
 class MainActivity : AppCompatActivity() {
 
     private lateinit var listaIngredientes: ArrayList<String>
@@ -22,6 +25,22 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        lifecycleScope.launch {
+            try {
+                val repository = MealRepository()
+                val recetas = repository.buscarRecetas("tortilla")
+
+                Log.d("API_RECETAS", "Recetas encontradas: ${recetas.size}")
+
+                recetas.forEach { receta ->
+                    Log.d("API_RECETAS", "Nombre: ${receta.nombre}")
+                    Log.d("API_RECETAS", "Imagen: ${receta.imagen}")
+                }
+
+            } catch (e: Exception) {
+                Log.e("API_RECETAS", "Error al consultar la API", e)
+            }
+        }
 
         val tvNombreUsuario = findViewById<TextView>(R.id.tvNombreUsuario)
         val etNuevoIngrediente = findViewById<EditText>(R.id.etNuevoIngrediente)
