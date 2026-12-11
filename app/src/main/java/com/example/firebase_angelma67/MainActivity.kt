@@ -34,8 +34,17 @@ class MainActivity : AppCompatActivity() {
 
                 recetas.forEach { receta ->
                     Log.d("API_RECETAS", "Nombre: ${receta.nombre}")
-                    Log.d("API_RECETAS", "Imagen: ${receta.imagen}")
-                }
+                    Log.d("API_RECETAS", "Ingrediente 1: ${receta.ingrediente1}")
+                    Log.d("API_RECETAS", "Medida 1: ${receta.medida1}")
+                    Log.d("API_RECETAS", "Ingrediente 2: ${receta.ingrediente2}")
+                    Log.d("API_RECETAS", "Medida 2: ${receta.medida2}")
+
+                    receta.obtenerIngredientes().forEach { ingrediente ->
+                        Log.d(
+                            "API_RECETAS",
+                            "${ingrediente.nombre} - ${ingrediente.cantidad}"
+                        )
+                    }}
 
             } catch (e: Exception) {
                 Log.e("API_RECETAS", "Error al consultar la API", e)
